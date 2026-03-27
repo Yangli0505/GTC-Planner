@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/wangdongzhuo">Dongzhuo Wang</a> &nbsp;|&nbsp;
+  <a href="https://scholar.google.cz/citations?user=UOwKHNwAAAAJ&hl=zh-CN">Dongzhuo Wang</a> &nbsp;|&nbsp;
   <a href="https://scholar.google.cz/citations?user=jsO5m0UAAAAJ&hl=zh-CN">Yang Li</a>
 </p>
 
