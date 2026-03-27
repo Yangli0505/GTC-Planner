@@ -1,0 +1,34 @@
+timm
+pytorch-lightning==2.0.1
+torchmetrics==0.10.2
+tensorboard
+wandb==0.14.2
+numba
+rich==13.3.4
+
+# mini cache
+python run_training.py  py_func=cache +training=train_pluto  scenario_builder=nuplan_mini  cache.cache_path=/media/ly/DATA1/nuplan/exp/sanity_check   cache.cleanup_cache=true scenario_filter=training_scenarios_tiny   worker=sequential
+# mini train
+CUDA_VISIBLE_DEVICES=0 python run_training.py  py_func=train +training=train_pluto worker=single_machine_thread_pool worker.max_workers=4  scenario_builder=nuplan cache.cache_path=/media/ly/DATA1/nuplan/exp/sanity_check cache.use_cache_without_dataset=true  data_loader.params.batch_size=4 data_loader.params.num_workers=1
+
+# diffusion-4
+CUDA_VISIBLE_DEVICES=0 python run_training.py   py_func=train +training=train_pluto  worker=single_machine_thread_pool worker.max_workers=8   scenario_builder=nuplan   cache.cache_path=/media/ly/DATA1/nuplan/exp/cache_train_100K   cache.use_cache_without_dataset=true   data_loader.params.batch_size=4   data_loader.params.num_workers=8   lr=1e-3 epochs=25 warmup_epochs=3 weight_decay=0.0001   wandb.mode=offline wandb.project=nuplan wandb.name=pluto-diffusion4
+
+sh ./script/run_pluto_planner.sh pluto_planner nuplan_mini mini_demo_scenario pluto_1M_aux_cil.ckpt /home/ly/video
+
+
+# train Pluto with 100K scenarios
+CUDA_VISIBLE_DEVICES=0 python run_training.py   py_func=train +training=train_pluto  worker=single_machine_thread_pool worker.max_workers=16   scenario_builder=nuplan   cache.cache_path=/media/ly/DATA1/nuplan/exp/cache_train_100K   cache.use_cache_without_dataset=true   data_loader.params.batch_size=16   data_loader.params.num_workers=8   lr=1e-3 epochs=25 warmup_epochs=3 weight_decay=0.0001   wandb.mode=offline wandb.project=nuplan wandb.name=pluto
+
+# simulate Pluto planner on nuPlan challenge test14-hard
+sh ./script/run_pluto_planner.sh pluto_planner nuplan_challenge test14-hard pluto_100k.ckpt /home/ly/video-pluto100k
+
+# CIL_train100K
+CUDA_VISIBLE_DEVICES=0 python run_training.py py_func=train +training=train_pluto worker=single_machine_thread_pool worker.max_workers=16   scenario_builder=nuplan   cache.cache_path=/media/ly/DATA1/nuplan/exp/cache_train_100K   cache.use_cache_without_dataset=true   data_loader.params.batch_size=16   data_loader.params.num_workers=8   lr=1e-3 epochs=25 warmup_epochs=3 weight_decay=0.0001   wandb.mode=offline wandb.project=nuplan wandb.name=pluto-cil model.use_hidden_proj=true +custom_trainer.use_contrast_loss=true
+
+
+# diffusion-7
+# CUDA_VISIBLE_DEVICES=0 python run_training.py   py_func=train +training=train_pluto  worker=single_machine_thread_pool worker.max_workers=8   scenario_builder=nuplan   cache.cache_path=/media/ly/DATA1/nuplan/exp/cache_train_100K   cache.use_cache_without_dataset=true   data_loader.params.batch_size=2   data_loader.params.num_workers=6   lr=1e-3 epochs=25 warmup_epochs=3 weight_decay=0.0001   wandb.mode=offline wandb.project=nuplan wandb.name=diffusion7
+
+# train cache
+CUDA_VISIBLE_DEVICES=0 python run_training.py  py_func=train +training=train_pluto worker=single_machine_thread_pool worker.max_workers=4  scenario_builder=nuplan cache.cache_path=/media/ly/DATA1/nuplan/exp/sanity_check  cache.use_cache_without_dataset=true  data_loader.params.batch_size=4 data_loader.params.num_workers=1
