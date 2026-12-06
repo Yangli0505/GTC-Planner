@@ -238,6 +238,17 @@ This project is built upon the [nuPlan devkit](https://github.com/motional/nupla
 
 If you find this repository useful for your research, please consider giving us a star ⭐ and citing our paper:
 
+@ARTICLE{11796571,
+  author={Wang, Dongzhuo and Li, Yang and Wang, Yuanfan and Bian, Yougang and Li, Guofa and Wang, Jianqiang},
+  journal={IEEE Transactions on Intelligent Transportation Systems}, 
+  title={GTC-Planner: Geometry- and Type-Aware Interaction Modeling With Curvature-Aware Decoding for End-to-End Autonomous Planning}, 
+  year={2026},
+  volume={},
+  number={},
+  pages={1-17},
+  keywords={Modeling;Trajectory;Planning;Vehicles;Geometry;Pluto;Decoding;Learning (artificial intelligence);Roads;Distance measurement;End-to-end motion planning;interaction modeling;geometric priors;curvature-aware trajectory decoding},
+  doi={10.1109/TITS.2026.3743356}}
+
 
 ---
 
